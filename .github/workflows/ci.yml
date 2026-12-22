@@ -62,11 +62,11 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
@@ -102,11 +102,11 @@ jobs:
       matrix:
         shard: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
@@ -117,7 +117,7 @@ jobs:
         run: npx playwright test --shard=${{ matrix.shard }}/3
       - name: Upload UI acceptance screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: auto-switch-ui-acceptance-${{ matrix.shard }}
           path: test-results/auto-switch
@@ -133,17 +133,17 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
       - uses: ./.github/actions/linux-deps
         with:
           extra: dbus-x11 gnome-keyring
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri -> target
           # Same dependencies as the native job (test profile only adds the crate itself), so
@@ -169,13 +169,13 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
       # No npm cache here: `npm ci` runs in the background behind the slower Rust cache
       # restore, so downloading from the registry costs nothing on the critical path.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - uses: ./.github/actions/frontend-bg
@@ -184,7 +184,7 @@ jobs:
       - uses: ./.github/actions/linux-deps
         with:
           extra: webkit2gtk-driver xvfb dbus-x11 fonts-noto-cjk openbox gdb
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri -> target
           shared-key: ci-linux
@@ -222,7 +222,7 @@ jobs:
 
       - name: Upload native desktop lifecycle evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: desktop-lifecycle-${{ runner.os }}-${{ env.SOURCE_HEAD }}
           path: artifacts/desktop-lifecycle/
@@ -231,7 +231,7 @@ jobs:
 
       - name: Restore the pinned official Tauri WebDriver
         id: tauri-driver
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/tauri-driver
           key: tauri-driver-2.0.6-${{ runner.os }}
@@ -246,7 +246,7 @@ jobs:
 
       - name: Upload native GUI evidence (never substitute mock screenshots)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: native-gui-${{ runner.os }}-${{ env.SOURCE_HEAD }}
           path: artifacts/native-gui/
@@ -264,14 +264,14 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri -> target
           shared-key: ci-windows
@@ -300,19 +300,19 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
       # No npm cache here: `npm ci` runs in the background behind the slower Rust cache
       # restore, so downloading from the registry costs nothing on the critical path.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - uses: ./.github/actions/frontend-bg
         with:
           phase: start
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri -> target
           shared-key: ci-windows
@@ -353,7 +353,7 @@ jobs:
 
       - name: Upload native desktop lifecycle evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: desktop-lifecycle-${{ runner.os }}-${{ env.SOURCE_HEAD }}
           path: artifacts/desktop-lifecycle/
@@ -362,7 +362,7 @@ jobs:
 
       - name: Restore the pinned official Tauri WebDriver
         id: tauri-driver
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ${{ runner.temp }}/tauri-driver
           key: tauri-driver-2.0.6-${{ runner.os }}
@@ -385,7 +385,7 @@ jobs:
 
       - name: Upload native GUI evidence (never substitute mock screenshots)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: native-gui-${{ runner.os }}-${{ env.SOURCE_HEAD }}
           path: artifacts/native-gui/
@@ -401,19 +401,19 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: ${{ env.SOURCE_HEAD }}
           persist-credentials: false
       # No npm cache here: `npm ci` runs in the background behind the slower Rust cache
       # restore, so downloading from the registry costs nothing on the critical path.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - uses: ./.github/actions/frontend-bg
         with:
           phase: start
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri -> target
           shared-key: ci-macos
@@ -455,7 +455,7 @@ jobs:
 
       - name: Upload native desktop lifecycle evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: desktop-lifecycle-${{ runner.os }}-${{ env.SOURCE_HEAD }}
           path: artifacts/macos-desktop/
@@ -476,7 +476,7 @@ jobs:
           node --input-type=module -e 'import { writeFileSync } from "node:fs"; import { execFileSync } from "node:child_process"; writeFileSync("artifacts/macos-test/build-info.json", JSON.stringify({ source_head: process.env.SOURCE_HEAD, checkout_commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(), run_id: process.env.GITHUB_RUN_ID, architecture: "arm64", profile: "debug", distribution: "CI test build; not a signed or notarized release" }, null, 2) + "\n");'
 
       - name: Upload macOS test app
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos-arm64-test-${{ env.SOURCE_HEAD }}
           path: artifacts/macos-test/
